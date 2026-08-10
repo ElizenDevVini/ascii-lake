@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ascii lake</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>~</text></svg>">
+  <style>
+    :root {
+      --fg: #c8d4e8;
+      --accent: #e8a75c;
+      --font: "Menlo", "Consolas", "DejaVu Sans Mono", monospace;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; background: #03040a; overflow: hidden; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+    #ui {
+      position: fixed; inset: 0; pointer-events: none;
+      font-family: var(--font); color: var(--fg);
+      font-size: 14px; line-height: 1.4;
+    }
+    #ui pre { font-family: var(--font); }
+    #title { position: absolute; top: 16px; left: 20px; opacity: 0.7; }
+    #prompt { position: absolute; bottom: 28px; width: 100%; text-align: center; }
+    #bars { position: absolute; bottom: 56px; width: 100%; text-align: center; white-space: pre; }
+    #toast { position: absolute; bottom: 96px; width: 100%; text-align: center; opacity: 0; transition: opacity 0.4s; }
+    #bang {
+      position: absolute; top: 38%; width: 100%; text-align: center;
+      font-size: 42px; color: var(--accent); opacity: 0;
+    }
+    #card, #log {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      display: none; text-align: left; white-space: pre;
+    }
+    #card .accent, #bars .accent { color: var(--accent); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <div id="title">~ ascii lake ~<br>a quiet night of fishing<br><br>space · cast and reel<br>tab · collection<br>a · plain render</div>
+    <pre id="bars"></pre>
+    <div id="toast"></div>
+    <div id="prompt"></div>
+    <div id="bang">!</div>
+    <pre id="card"></pre>
+    <pre id="log"></pre>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
